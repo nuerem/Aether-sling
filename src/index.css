@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Fredoka', 'Outfit', system-ui, sans-serif;
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: 'Outfit', 'Fredoka', system-ui, sans-serif;
+}
+
+.font-num {
+  font-family: 'JetBrains Mono', 'Outfit', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.ink-box {
+  border: 2.5px solid #1b162a;
+  box-shadow: 0 3px 0 #1b162a;
+}
+
+.ink-box-sm {
+  border: 2px solid #1b162a;
+  box-shadow: 0 2px 0 #1b162a;
+}
+
+.ink-text {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3.5px #1b162a;
+  text-shadow: 0 2px 0 #1b162a;
+}
+
+.ink-text-sm {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2.2px #1b162a;
+  text-shadow: 0 1.5px 0 #1b162a;
+}
+
+.arcade-btn {
+  border: 2.5px solid #1b162a;
+  box-shadow: 0 3.5px 0 #1b162a, inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.arcade-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1.5px 0 #1b162a, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.skew-bar {
+  transform: skewX(-16deg);
+}
+
+.skew-unskew {
+  transform: skewX(16deg);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.025); }
+}
+
+@keyframes breatheHero {
+  0%, 100% { transform: translateY(0px) scaleX(1) scaleY(1); }
+  50% { transform: translateY(-5px) scaleX(1.025) scaleY(0.975); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes emberFloat {
+  0% { transform: translateY(0px) scale(0.9); opacity: 0; }
+  20% { opacity: 0.95; }
+  100% { transform: translateY(-160px) scale(0.35); opacity: 0; }
+}
+
+@keyframes pulsePlay {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.055); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

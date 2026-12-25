@@ -1,0 +1,6 @@
+{
+  "name": "Aether Sling: Rift Sanctuary",
+  "description": "An anime-chibi portrait slingshot action RPG featuring pull-back physics, explosive ally bump-combos, multi-phase dragon bosses, mythic gear forge, town plaza, Soulbound Spire, and cozy ocean sanctuary fishing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
