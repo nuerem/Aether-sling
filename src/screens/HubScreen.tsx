@@ -7,6 +7,7 @@ import { reportActiveAnimFrame } from '../engine/frame72Animator';
 import { TopHudBar } from '../components/TopHudBar';
 import { SpriteSlice } from '../components/SpriteIcon';
 import { musicManager } from '../audio/musicManager';
+import { assetUrl } from '../assets/manifest';
 
 interface HubScreenProps {
   save: SaveData;
@@ -69,7 +70,7 @@ export const HubScreen: React.FC<HubScreenProps> = ({
     <div className="relative w-full h-full overflow-hidden flex flex-col">
       {/* Sunlit Floating Marble Sky-Temple Backdrop */}
       <img
-        src="/assets/bg_hub_pedestal.png"
+        src={assetUrl('bg_hub_pedestal.png')}
         alt="Sunlit floating sky temple pedestal"
         referrerPolicy="no-referrer"
         className="absolute inset-0 w-full h-full object-cover object-center"

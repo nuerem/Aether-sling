@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { musicManager } from '../audio/musicManager';
+import { assetUrl } from '../assets/manifest';
 
 interface TitleScreenProps {
   onStart: () => void;
@@ -38,7 +39,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStart }) => {
     <div className="relative w-full h-full overflow-hidden bg-[#0f172a]">
       {/* Real generated Key-Art Backdrop */}
       <img
-        src="/assets/bg_title_keyart.png"
+        src={assetUrl('bg_title_keyart.png')}
         alt="Aether Sling dragon boss and chibi heroes key art"
         referrerPolicy="no-referrer"
         className="w-full h-full object-cover object-center"

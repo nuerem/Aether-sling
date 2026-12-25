@@ -6,6 +6,7 @@ import { gameStore } from '../state/gameStore';
 import { TopHudBar } from '../components/TopHudBar';
 import { SpriteSlice } from '../components/SpriteIcon';
 import { musicManager } from '../audio/musicManager';
+import { assetUrl } from '../assets/manifest';
 
 interface PlazaScreenProps {
   save: SaveData;
@@ -46,7 +47,7 @@ export const PlazaScreen: React.FC<PlazaScreenProps> = ({
   return (
     <div className="relative w-full h-full flex flex-col overflow-hidden">
       <img
-        src="/assets/bg_town_plaza.png"
+        src={assetUrl('bg_town_plaza.png')}
         alt="Sunlit cobblestone town plaza and towering Soulbound Spire"
         referrerPolicy="no-referrer"
         className="absolute inset-0 w-full h-full object-cover object-center"

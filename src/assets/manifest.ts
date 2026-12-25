@@ -23,22 +23,28 @@ export type AssetKey =
   | 'mythic_gear_sheet'
   | 'fish_sheet';
 
+// Resolve game assets relative to Vite's base URL so the build works both at
+// the domain root and under a sub-path (e.g. GitHub Pages /Aether-sling/).
+export function assetUrl(file: string): string {
+  return `${import.meta.env.BASE_URL}assets/${file}`;
+}
+
 export const ASSET_MANIFEST: Record<AssetKey, SheetSpec> = {
-  bg_title_keyart: { key: 'bg_title_keyart', src: '/assets/bg_title_keyart.png', cols: 1, rows: 1 },
-  bg_hub_pedestal: { key: 'bg_hub_pedestal', src: '/assets/bg_hub_pedestal.png', cols: 1, rows: 1 },
-  arena_ice: { key: 'arena_ice', src: '/assets/arena_ice.png', cols: 1, rows: 1 },
-  arena_void: { key: 'arena_void', src: '/assets/arena_void.png', cols: 1, rows: 1 },
-  arena_fire: { key: 'arena_fire', src: '/assets/arena_fire.png', cols: 1, rows: 1 },
-  arena_wind: { key: 'arena_wind', src: '/assets/arena_wind.png', cols: 1, rows: 1 },
-  arena_astral: { key: 'arena_astral', src: '/assets/arena_astral.png', cols: 1, rows: 1 },
-  bg_town_plaza: { key: 'bg_town_plaza', src: '/assets/bg_town_plaza.png', cols: 1, rows: 1 },
-  bg_sanctuary_pier: { key: 'bg_sanctuary_pier', src: '/assets/bg_sanctuary_pier.png', cols: 1, rows: 1 },
-  heroes_portraits_sheet: { key: 'heroes_portraits_sheet', src: '/assets/heroes_portraits_sheet.png', cols: 4, rows: 2, pad: 0 },
-  heroes_battle_tokens_sheet: { key: 'heroes_battle_tokens_sheet', src: '/assets/heroes_battle_tokens_sheet.png', cols: 4, rows: 2, pad: 0 },
-  enemies_bosses_sheet: { key: 'enemies_bosses_sheet', src: '/assets/enemies_bosses_sheet.png', cols: 4, rows: 2, pad: 0 },
-  vfx_sheet: { key: 'vfx_sheet', src: '/assets/vfx_sheet.png', cols: 4, rows: 2, pad: 0 },
-  mythic_gear_sheet: { key: 'mythic_gear_sheet', src: '/assets/mythic_gear_sheet.png', cols: 4, rows: 2, pad: 0 },
-  fish_sheet: { key: 'fish_sheet', src: '/assets/fish_sheet.png', cols: 4, rows: 1, pad: 0 },
+  bg_title_keyart: { key: 'bg_title_keyart', src: assetUrl('bg_title_keyart.png'), cols: 1, rows: 1 },
+  bg_hub_pedestal: { key: 'bg_hub_pedestal', src: assetUrl('bg_hub_pedestal.png'), cols: 1, rows: 1 },
+  arena_ice: { key: 'arena_ice', src: assetUrl('arena_ice.png'), cols: 1, rows: 1 },
+  arena_void: { key: 'arena_void', src: assetUrl('arena_void.png'), cols: 1, rows: 1 },
+  arena_fire: { key: 'arena_fire', src: assetUrl('arena_fire.png'), cols: 1, rows: 1 },
+  arena_wind: { key: 'arena_wind', src: assetUrl('arena_wind.png'), cols: 1, rows: 1 },
+  arena_astral: { key: 'arena_astral', src: assetUrl('arena_astral.png'), cols: 1, rows: 1 },
+  bg_town_plaza: { key: 'bg_town_plaza', src: assetUrl('bg_town_plaza.png'), cols: 1, rows: 1 },
+  bg_sanctuary_pier: { key: 'bg_sanctuary_pier', src: assetUrl('bg_sanctuary_pier.png'), cols: 1, rows: 1 },
+  heroes_portraits_sheet: { key: 'heroes_portraits_sheet', src: assetUrl('heroes_portraits_sheet.png'), cols: 4, rows: 2, pad: 0 },
+  heroes_battle_tokens_sheet: { key: 'heroes_battle_tokens_sheet', src: assetUrl('heroes_battle_tokens_sheet.png'), cols: 4, rows: 2, pad: 0 },
+  enemies_bosses_sheet: { key: 'enemies_bosses_sheet', src: assetUrl('enemies_bosses_sheet.png'), cols: 4, rows: 2, pad: 0 },
+  vfx_sheet: { key: 'vfx_sheet', src: assetUrl('vfx_sheet.png'), cols: 4, rows: 2, pad: 0 },
+  mythic_gear_sheet: { key: 'mythic_gear_sheet', src: assetUrl('mythic_gear_sheet.png'), cols: 4, rows: 2, pad: 0 },
+  fish_sheet: { key: 'fish_sheet', src: assetUrl('fish_sheet.png'), cols: 4, rows: 1, pad: 0 },
 };
 
 export interface LoadedSlice {

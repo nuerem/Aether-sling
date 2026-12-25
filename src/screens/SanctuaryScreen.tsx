@@ -7,6 +7,7 @@ import { reportActiveAnimFrame } from '../engine/frame72Animator';
 import { TopHudBar } from '../components/TopHudBar';
 import { SpriteSlice } from '../components/SpriteIcon';
 import { musicManager } from '../audio/musicManager';
+import { assetUrl } from '../assets/manifest';
 
 interface SanctuaryScreenProps {
   save: SaveData;
@@ -121,7 +122,7 @@ export const SanctuaryScreen: React.FC<SanctuaryScreenProps> = ({
   return (
     <div className={`relative w-full h-full flex flex-col overflow-hidden ${isVip ? 'ring-4 ring-inset ring-[#fbbf24]' : ''}`}>
       <img
-        src="/assets/bg_sanctuary_pier.png"
+        src={assetUrl('bg_sanctuary_pier.png')}
         alt="Crystal turquoise ocean wooden fishing dock"
         referrerPolicy="no-referrer"
         className="absolute inset-0 w-full h-full object-cover object-center"

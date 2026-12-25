@@ -6,6 +6,7 @@ import { getDifficultyMultipliers } from '../game/rules';
 import { TopHudBar } from '../components/TopHudBar';
 import { SpriteSlice } from '../components/SpriteIcon';
 import { musicManager } from '../audio/musicManager';
+import { assetUrl } from '../assets/manifest';
 
 interface QuestsScreenProps {
   save: SaveData;
@@ -113,7 +114,7 @@ export const QuestsScreen: React.FC<QuestsScreenProps> = ({
               <div className="flex items-stretch">
                 <div className="w-[74px] relative overflow-hidden border-r-2 border-[#1b162a] shrink-0 bg-[#1e293b]">
                   <img
-                    src={`/assets/${ch.arenaAsset}.png`}
+                    src={assetUrl(`${ch.arenaAsset}.png`)}
                     alt={ch.name}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
